@@ -1,343 +1,555 @@
-<!doctype html>
-<html lang="en" data-type="software" data-radius="soft" data-ground="forest" data-buttons="solid" data-motion>
+<!DOCTYPE html>
+<html lang="en" data-motion="on">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ernesto Donado — full-stack developer in Venezuela</title>
-<meta name="description" content="Full-stack developer in Venezuela, open to remote work. React, Node.js, TypeScript and Swift projects with source you can read.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ernesto Donado — Full-Stack Developer</title>
+<meta name="description" content="Seven playable levels, seven real projects. Full-stack developer: React, TypeScript, Python, Go and Swift. Venezuela, open to remote.">
+<meta name="theme-color" content="#07080a">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ernesto Donado — full-stack developer in Venezuela">
-<meta property="og:description" content="Full-stack developer in Venezuela, open to remote work. Four personal projects, each with its source.">
-<meta property="og:image" content="share.jpg">
+<meta property="og:image" content="https://edonado2.github.io/assets/img/share.jpg">
+<meta property="og:title" content="Ernesto Donado — Full-Stack Developer">
+<meta property="og:description" content="Seven playable levels. Seven real projects. Interface, API, database.">
+
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f5f5f7">
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<link rel="stylesheet" href="styles.css">
-<style>
-:root {
-  --p-bg: #f5f5f7; --p-surface: #ffffff; --p-ink: #1d1d1f; --p-muted: #6e6e73;
-  --p-accent: #4a7c35; --p-accent-ink: #ffffff; --p-action: #1d1d1f; --p-action-ink: #ffffff;
-  --p-inv-bg: #1d1d1f; --p-inv-surface: #2d2d2f; --p-inv-ink: #ffffff; --p-inv-muted: #c3d0c3;
-  --p-inv-accent: #c6f19d; --p-inv-accent-ink: #1d1d1f; --p-inv-action: #ffffff; --p-inv-action-ink: #1d1d1f;
-  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Geist, system-ui, sans-serif;
-  --font-text: -apple-system, BlinkMacSystemFont, "Segoe UI", Geist, system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 500;
-  --display-tracking: -0.035em;
-  --display-tracking-xl: -0.045em;
-}
-</style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307080a'/%3E%3Cpath d='M18 20h28v8H27v4h16v8H27v4h19v8H18z' fill='%23d8ff4a'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/libre-caslon-display-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<div class="story-rail" aria-hidden="true"><i class="story-rail__fill"></i></div>
-<!-- deal: palette forest-pale-lime; type geist; hero centred; ground aurora-curtains drawn in Three.js; moment word-highlight; mark ring; close close--type; buttons solid -->
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Ernesto Donado</a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#work">Work</a></div>
-      <div class="nav__item"><a class="nav__link" href="#approach">Approach</a></div>
-      <div class="nav__item"><a class="nav__link" href="#projects">Projects</a></div>
-    </nav>
-    <div class="nav__actions"><a class="btn btn--primary" href="#contact">Contact me</a></div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<a class="skip" href="#main">Skip to the work</a>
+
+<div class="grain" aria-hidden="true"></div>
+<canvas id="field" class="field" aria-hidden="true"></canvas>
+
+<header class="hud" id="hud">
+  <a class="hud-mark" href="#hero" aria-label="Ernesto Donado, back to top">
+    <span class="hud-dot" aria-hidden="true"></span>
+    <span class="mono">ERNESTO<span class="dim">.DEV</span></span>
+  </a>
+  <nav class="hud-nav" aria-label="Levels">
+    <a href="#l1" class="hud-lvl mono" data-nav="1" aria-label="Level 01: RecallRadar">01</a>
+    <a href="#l2" class="hud-lvl mono" data-nav="2" aria-label="Level 02: AirCheck">02</a>
+    <a href="#l3" class="hud-lvl mono" data-nav="3" aria-label="Level 03: MCP Drift Guard">03</a>
+    <a href="#l4" class="hud-lvl mono" data-nav="4" aria-label="Level 04: Agent Dispatch">04</a>
+    <a href="#l5" class="hud-lvl mono" data-nav="5" aria-label="Level 05: TouchyOS">05</a>
+    <a href="#l6" class="hud-lvl mono" data-nav="6" aria-label="Level 06: The Toolbelt">06</a>
+    <a href="#l7" class="hud-lvl mono" data-nav="7" aria-label="Level 07: mcp-smoke">07</a>
+    <a href="#final" class="hud-card mono">CARD</a>
+  </nav>
+  <div class="hud-right">
+    <div class="hud-xp" title="Experience from clearing levels">
+      <span class="hud-rank mono" id="rank">ROOKIE</span>
+      <span class="hud-xpnum mono"><b id="xp-num">0</b><span class="dim">/700 XP</span></span>
+      <span class="hud-bar" aria-hidden="true"><i id="xp-fill"></i></span>
+    </div>
+    <button class="sound mono" id="sound" type="button" aria-pressed="false" aria-label="Toggle interface sound">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="mute" d="M16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero hero--centred hero--diagram" data-enter aria-labelledby="hero-h">
-    <div class="hero__window" data-gl="aurora" role="img" aria-label="Green and lime light curtains drawn in Three.js">
-      <canvas class="hero-gl" aria-hidden="true"></canvas>
-      <button class="hero-pause" type="button" aria-label="Pause background motion" aria-pressed="false">Pause</button>
-    </div>
-    <div class="wrap"><div class="hero-text">
-      <div class="hero__c">
-        <span class="pill" data-reveal><span>Venezuela · Open to remote</span><span class="muted">UTC−4</span></span>
-        <h1 id="hero-h" data-reveal>Full-stack developer, interface to database</h1>
-        <div class="hero-diagram" aria-hidden="true" data-reveal>
-          <span class="hero-node"><span class="hero-node__name">interface</span><span class="hero-node__stack">React · TypeScript</span></span>
-          <span class="hero-link" style="--i: 0"></span>
-          <span class="hero-node"><span class="hero-node__name">API</span><span class="hero-node__stack">Node.js</span></span>
-          <span class="hero-link" style="--i: 1"></span>
-          <span class="hero-node"><span class="hero-node__name">database</span></span>
-        </div>
-        <p class="hero__lead" data-reveal>I write the interface, the API and the database in React, Node.js, TypeScript and Swift.</p>
-        <div class="btn-row" data-reveal><a class="btn btn--primary" href="#work">See work</a><a class="btn btn--secondary" href="#contact">Contact me</a></div>
+<div class="rail" aria-hidden="true">
+  <a href="#l1" data-rail="1" aria-label="Level 01: RecallRadar"><span></span><em class="mono">01</em></a>
+  <a href="#l2" data-rail="2" aria-label="Level 02: AirCheck"><span></span><em class="mono">02</em></a>
+  <a href="#l3" data-rail="3" aria-label="Level 03: MCP Drift Guard"><span></span><em class="mono">03</em></a>
+  <a href="#l4" data-rail="4" aria-label="Level 04: Agent Dispatch"><span></span><em class="mono">04</em></a>
+  <a href="#l5" data-rail="5" aria-label="Level 05: TouchyOS"><span></span><em class="mono">05</em></a>
+  <a href="#l6" data-rail="6" aria-label="Level 06: The Toolbelt"><span></span><em class="mono">06</em></a>
+  <a href="#l7" data-rail="7" aria-label="Level 07: mcp-smoke"><span></span><em class="mono">07</em></a>
+</div>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-in">
+      <div class="hero-top">
+        <span class="pill mono" data-enter="1">Open to remote · Venezuela</span>
+        <span class="mono dim hero-id" data-enter="2">PLAYER 01 / FULL-STACK</span>
       </div>
-    </div></div>
+
+      <h1 class="hero-title" id="hero-title">
+        <span class="line"><span class="line-in" data-enter="3">Ernesto</span></span>
+        <span class="line"><span class="line-in" data-enter="4">Donado<span class="accent">.</span></span></span>
+      </h1>
+
+      <div class="hero-foot">
+        <p class="hero-role" data-enter="5">
+          Full-stack developer. I build the <em>interface</em>, the <em>API</em> and the <em>database</em> —
+          React, TypeScript, Python, Go, Swift.
+        </p>
+        <div class="hero-actions" data-enter="6">
+          <a class="btn btn-primary" href="#l1">
+            <span>Press start</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/edonado2" target="_blank" rel="noopener">
+            <span>Source</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-stats" data-enter="7">
+        <div><b>07</b><span class="mono">playable levels</span></div>
+        <div><b>19</b><span class="mono">public repos</span></div>
+        <div><b>05</b><span class="mono">languages</span></div>
+        <div><b>700</b><span class="mono">xp available</span></div>
+      </div>
+    </div>
+    <div class="hero-scroll mono" aria-hidden="true">
+      <span>Select a level</span>
+      <i></i>
+    </div>
   </section>
 
-  <section class="section" id="work" style="--h: 1" aria-labelledby="work-h">
-    <div class="wrap">
-      <div class="grid grid--top" data-reveal>
-        <div class="span-5"><h2 id="work-h">Featured projects</h2></div>
-        <div class="span-6 start-7">
-          <p class="t-lead muted">Four projects. Every panel is code from the repository.</p>
-          <a class="link" href="https://github.com/edonado2">See GitHub</a>
+  <!-- ============ LEVEL 01 · RECALLRADAR ============ -->
+  <section class="level" id="l1" data-level="1" aria-labelledby="l1-title">
+    <div class="wrap level-grid">
+      <div class="level-meta">
+        <div class="level-head">
+          <h2 class="level-title" id="l1-title">Recall<span class="thin">Radar</span></h2>
+          <span class="lvl-state mono" data-state>UNPLAYED</span>
         </div>
+        <p class="level-desc">29,634 FDA recall records. 6,405 cite an undeclared allergen. This service detects the allergen in the text and matches it to one person's profile.</p>
+        <ul class="stack mono">
+          <li>Python</li><li>FastAPI</li><li>SQLite</li><li>React</li>
+        </ul>
+        <div class="level-links">
+          <a class="txt-link mono" href="https://github.com/edonado2/recallradar" target="_blank" rel="noopener">Source ↗</a>
+          <a class="txt-link mono" href="https://edonado2.github.io/recallradar/" target="_blank" rel="noopener">Live demo ↗</a>
+        </div>
+        <div class="level-reward mono"><span class="rw-xp">+100 XP</span><span class="rw-badge">Allergen Hunter</span></div>
       </div>
-      <div class="ui app fill" data-reveal role="img" aria-label="A source window listing four projects beside a Swift code excerpt from TouchyOS" data-ui-pause-host>
-            <div class="app__pane app__pane--list">
-              <div class="ui ui-panel ui-win" data-ui="window" data-open="Open" data-work="Reading" data-done="Read">
-                <div class="ui-win__bar">
-                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="ui-win__crumb">Projects <i>/</i> <b>Open</b></span>
-                  <span class="ui-spacer"></span>
-                  <span class="ui-win__search" aria-hidden="true"><span class="ui-win__ph">Source</span></span>
-                </div>
-                <div class="ui-win__body">
-                  <nav class="ui-win__side" aria-hidden="true">
-                    <span class="ui-win__nav is-on">Featured<em>3</em></span>
-                    <span class="ui-win__nav">Also built<em>1</em></span>
-                    <span class="ui-win__label">Stacks</span>
-                    <span class="ui-win__nav"><span class="ui-win__hash">#</span>Swift</span>
-                    <span class="ui-win__nav"><span class="ui-win__hash">#</span>TypeScript</span>
-                    <span class="ui-win__nav"><span class="ui-win__hash">#</span>Python</span>
-                  </nav>
-                  <div class="ui-win__main">
-                    <div class="ui-win__cols" aria-hidden="true"><span>Project</span><span>Stack</span><span>Status</span><span>Year</span></div>
-                    <ul class="ui-win__rows" data-ly-steps="600" data-ly-hold="1200">
-                      <li class="ui-win__row" data-step><span class="ui-avatar" data-tone="1">TO</span><span class="ui-win__who">TouchyOS</span><span class="ui-win__sub">Swift</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">2026</span></li>
-                      <li class="ui-win__row" data-step><span class="ui-avatar" data-tone="3">RE</span><span class="ui-win__who">Ride expenses</span><span class="ui-win__sub">TypeScript</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">2025</span></li>
-                      <li class="ui-win__row" data-step><span class="ui-avatar" data-tone="4">AI</span><span class="ui-win__who">Summarizer</span><span class="ui-win__sub">TypeScript</span><span class="ui-win__st" data-st>Open</span><span class="ui-win__age">2025</span></li>
-                      <li class="ui-win__row" data-step><span class="ui-avatar" data-tone="1">CL</span><span class="ui-win__who">Corporate page</span><span class="ui-win__sub">React</span><span class="ui-win__st is-done" data-st>Read</span><span class="ui-win__age">2025</span></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
+
+      <div class="cabinet" data-demo="radar">
+        <div class="cab-head mono">
+          <span class="cab-status">ALLERGEN RADAR</span>
+          <span class="cab-tag">SAMPLE DATA</span>
+        </div>
+        <div class="cab-body radar-grid">
+          <div class="radar" id="radar">
+            <span class="radar-ring" aria-hidden="true"></span>
+            <span class="radar-ring r2" aria-hidden="true"></span>
+            <span class="radar-ring r3" aria-hidden="true"></span>
+            <span class="radar-sweep" aria-hidden="true"></span>
+            <span class="radar-cross" aria-hidden="true"></span>
+            <div class="blips" id="blips"></div>
+          </div>
+          <div class="radar-side">
+            <p class="field-label mono">Pick your allergens</p>
+            <div class="chips" id="allergens" role="group" aria-label="Allergens">
+              <button type="button" class="chip" data-allergen="milk" aria-pressed="false">Milk</button>
+              <button type="button" class="chip" data-allergen="egg" aria-pressed="false">Egg</button>
+              <button type="button" class="chip" data-allergen="peanut" aria-pressed="false">Peanut</button>
+              <button type="button" class="chip" data-allergen="tree nut" aria-pressed="false">Tree nut</button>
+              <button type="button" class="chip" data-allergen="wheat" aria-pressed="false">Wheat</button>
+              <button type="button" class="chip" data-allergen="soy" aria-pressed="false">Soy</button>
+              <button type="button" class="chip" data-allergen="sesame" aria-pressed="false">Sesame</button>
             </div>
-            <div class="app__pane app__pane--open" data-ui-loop>
-              <div class="ui ui-panel ui-code app-code" data-ui="code">
-                <div class="ui-code__tabs">
-                  <span class="ui-code__tab is-on"><i class="ui-code__lang">SW</i>WindowManager.swift</span>
-                  <span class="ui-spacer"></span>
-                  <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>Source</span>
-                </div>
-                <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="10"><span class="k">@Published var</span> windows: [WindowInfo] = []</span>
-<span class="ui-code__ln" data-n="11"><span class="k">@Published var</span> frontmostWindow: WindowInfo?</span>
-<span class="ui-code__ln" data-n="12"><span class="k">@Published var</span> isAnimating: <span class="k">Bool</span> = <span class="k">false</span></span>
-<span class="ui-code__ln" data-n="14">  <span class="k">private var</span> refreshTimer: Timer?</span>
-<span class="ui-code__ln" data-n="16">  <span class="k">private init</span>() {</span>
-<span class="ui-code__ln" data-n="17">    setupAccessibilityObserver()</span>
-<span class="ui-code__ln" data-n="18">    startWindowMonitoring()</span>
-<span class="ui-code__ln" data-n="19">  }</span></code></pre>
-                <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Published state drives the touch overlay.</span></div>
-              </div>
+            <div class="matches" id="matches" aria-live="polite">
+              <p class="matches-empty">Select an allergen to run the scan.</p>
             </div>
           </div>
+        </div>
+        <div class="cab-foot mono">
+          <span data-hint>Click an allergen</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section case" id="touchy-os" style="--h: 1" aria-labelledby="touchy-h">
-    <div class="wrap"><div class="grid grid--top" data-reveal>
-      <div class="span-5 case-copy" data-reveal>
-        <h2 id="touchy-h">TouchyOS</h2>
-        <p class="t-lead">A native macOS menu-bar app for touchscreen MacBooks.</p>
-        <p class="case-line">Edge swipes snap windows; three- and four-finger gestures drive layout.</p>
-        <p class="stack"><span>Swift</span><span>AppKit</span><span>macOS</span></p>
-        <p class="t-small muted">Personal project · 2026</p>
-        <a class="link" href="https://github.com/edonado2/touchy-os">Read source</a>
-      </div>
-      <div class="span-6 start-7">
-        <div class="ui ui-panel ui-code case-code" data-reveal role="img" aria-label="Swift excerpt from TouchyOS WindowManager.swift" data-ly-steps="500" data-ly-hold="1000">
-          <div class="ui-code__tabs"><span class="ui-code__tab is-on"><i class="ui-code__lang">SW</i>WindowManager.swift</span></div>
-          <pre class="ui-code__pre"><code><span class="ui-code__ln"><span class="k">@MainActor</span></span>
-<span class="ui-code__ln"><span class="k">class</span> <span class="f">WindowManager</span>: ObservableObject {</span>
-<span class="ui-code__ln">  <span class="k">static let</span> shared = <span class="f">WindowManager</span>()</span>
-<span class="ui-code__ln">  <span class="k">@Published var</span> windows: [WindowInfo] = []</span>
-<span class="ui-code__ln">  <span class="k">@Published var</span> frontmostWindow: WindowInfo?</span>
-<span class="ui-code__ln">  <span class="k">@Published var</span> isAnimating: <span class="k">Bool</span> = <span class="k">false</span></span>
-<span class="ui-code__ln">  <span class="k">private var</span> accessibilityObserver: AXObserver?</span>
-<span class="ui-code__ln">  <span class="k">private var</span> refreshTimer: Timer?</span>
-<span class="ui-code__ln">  <span class="k">private init</span>() {</span>
-<span class="ui-code__ln">    setupAccessibilityObserver()</span>
-<span class="ui-code__ln">    startWindowMonitoring()</span>
-<span class="ui-code__ln">  }</span>
-<span class="ui-code__ln">}</span></code></pre>
+  <!-- ============ LEVEL 02 · AIRCHECK ============ -->
+  <section class="level level--flip" id="l2" data-level="2" aria-labelledby="l2-title">
+    <div class="wrap level-grid">
+      <div class="level-meta">
+        <div class="level-head">
+          <h2 class="level-title" id="l2-title">Air<span class="thin">Check</span></h2>
+          <span class="lvl-state mono" data-state>UNPLAYED</span>
         </div>
-      </div>
-    </div></div>
-  </section>
-
-  <section class="section statement" id="approach" style="--h: 1" data-moment="word-highlight" aria-labelledby="approach-h">
-    <div class="wrap">
-      <p class="t-label" data-reveal>Approach</p>
-      <h2 id="approach-h" data-reveal>How I build</h2>
-      <p class="mo-wh__text">Most of this work runs in the browser: React and TypeScript for the interface, Node.js and a database behind it. When the problem lives on a Mac, I write Swift and AppKit.</p>
-    </div>
-  </section>
-
-  <section class="section case" id="ride-expenses" style="--h: 1" aria-labelledby="ride-h">
-    <div class="wrap"><div class="grid grid--top" data-reveal>
-      <div class="span-5 case-copy" data-reveal>
-        <h2 id="ride-h">Ride expense tracker</h2>
-        <p class="t-lead">Expense tracking for riders and employees, with separate admin and employee roles.</p>
-        <p class="case-line">JWT login, bcrypt hashing, an Express API and SQLite storage.</p>
-        <p class="stack"><span>TypeScript</span><span>React</span><span>Node.js</span><span>Express</span><span>SQLite</span></p>
-        <p class="t-small muted">Personal project · 2025</p>
-        <a class="link" href="https://github.com/edonado2/expense-tracking-riderapps-employees">Read source</a>
-      </div>
-      <div class="span-6 start-7">
-        <div class="ui ui-panel ui-code case-code" data-reveal role="img" aria-label="TypeScript excerpt from the ride tracker AuthContext.tsx" data-ly-steps="500" data-ly-hold="1000">
-          <div class="ui-code__tabs"><span class="ui-code__tab is-on"><i class="ui-code__lang">TS</i>AuthContext.tsx</span></div>
-          <pre class="ui-code__pre"><code><span class="ui-code__ln"><span class="k">interface</span> User {</span>
-<span class="ui-code__ln">  id: <span class="k">number</span>;</span>
-<span class="ui-code__ln">  email: <span class="k">string</span>;</span>
-<span class="ui-code__ln">  name: <span class="k">string</span>;</span>
-<span class="ui-code__ln">  role: <span class="s">'admin'</span> | <span class="s">'employee'</span>;</span>
-<span class="ui-code__ln">  department?: <span class="k">string</span>;</span>
-<span class="ui-code__ln">  created_at: <span class="k">string</span>;</span>
-<span class="ui-code__ln">  updated_at: <span class="k">string</span>;</span>
-<span class="ui-code__ln">}</span>
-<span class="ui-code__ln"><span class="k">interface</span> AuthContextType {</span>
-<span class="ui-code__ln">  user: User | <span class="k">null</span>;</span>
-<span class="ui-code__ln">  token: <span class="k">string</span> | <span class="k">null</span>;</span>
-<span class="ui-code__ln">  isAdmin: <span class="k">boolean</span>;</span>
-<span class="ui-code__ln">}</span></code></pre>
-        </div>
-      </div>
-    </div></div>
-  </section>
-
-  <section class="section case" id="summarizer" style="--h: 1" aria-labelledby="summarizer-h">
-    <div class="wrap"><div class="grid grid--top" data-reveal>
-      <div class="span-5 case-copy" data-reveal>
-        <h2 id="summarizer-h">Document summarizer</h2>
-        <p class="t-lead">Upload a PDF, DOCX or text file and get a summary back.</p>
-        <p class="case-line">PDF, DOCX and text files through gpt-4o-mini or Gemini 2.0 Flash, with optional Claude.</p>
-        <p class="stack"><span>TypeScript</span><span>React</span><span>Node.js</span><span>OpenAI API</span><span>Gemini API</span></p>
-        <p class="t-small muted">Personal project · 2025</p>
-        <a class="link" href="https://github.com/edonado2/ai-document-sumarizer">Read source</a>
-      </div>
-      <div class="span-6 start-7">
-        <div class="ui ui-panel ui-code case-code" data-reveal role="img" aria-label="TypeScript excerpt from the summarizer AIProvider config" data-ly-steps="500" data-ly-hold="1000">
-          <div class="ui-code__tabs"><span class="ui-code__tab is-on"><i class="ui-code__lang">TS</i>aiProviders.ts</span></div>
-          <pre class="ui-code__pre"><code><span class="ui-code__ln"><span class="k">export interface</span> AIProvider {</span>
-<span class="ui-code__ln">  name: <span class="k">string</span>;</span>
-<span class="ui-code__ln">  model: <span class="k">string</span>;</span>
-<span class="ui-code__ln">  apiKey: <span class="k">string</span>;</span>
-<span class="ui-code__ln">  baseUrl?: <span class="k">string</span>;</span>
-<span class="ui-code__ln">  maxTokens?: <span class="k">number</span>;</span>
-<span class="ui-code__ln">  temperature?: <span class="k">number</span>;</span>
-<span class="ui-code__ln">}</span>
-<span class="ui-code__ln"><span class="k">export interface</span> AIProviders {</span>
-<span class="ui-code__ln">  openai: AIProvider;</span>
-<span class="ui-code__ln">  gemini: AIProvider;</span>
-<span class="ui-code__ln">  claude?: AIProvider;</span>
-<span class="ui-code__ln">}</span>
-<span class="ui-code__ln">  model: process.env.<span class="f">OPENAI_MODEL</span> || <span class="s">'gpt-4o-mini'</span>,</span>
-<span class="ui-code__ln">  model: <span class="s">'gemini-2.0-flash'</span>,</span></code></pre>
-        </div>
-      </div>
-    </div></div>
-  </section>
-
-  <section class="section case" id="agent-lint" style="--h: 1" aria-labelledby="agent-lint-h">
-    <div class="wrap"><div class="grid grid--top" data-reveal>
-      <div class="span-5 case-copy" data-reveal>
-        <h2 id="agent-lint-h">Agent lint</h2>
-        <p class="t-lead">A CLI that checks agent instruction files for stale references.</p>
-        <p class="case-line">Finds stale paths, renamed scripts and broken links in AGENTS.md, CLAUDE.md and skills files.</p>
-        <p class="stack"><span>JavaScript</span><span>Node.js</span><span>Zero dependencies</span></p>
-        <p class="t-small muted">Personal project · 2026</p>
-        <a class="link" href="https://github.com/edonado2/agent-lint">Read source</a>
-      </div>
-      <div class="span-6 start-7">
-        <div class="ui ui-panel ui-code case-code" data-reveal role="img" aria-label="JavaScript excerpt from the agent-lint missing-path rule" data-ly-steps="500" data-ly-hold="1000">
-          <div class="ui-code__tabs"><span class="ui-code__tab is-on"><i class="ui-code__lang">JS</i>rules.js</span></div>
-          <pre class="ui-code__pre"><code><span class="ui-code__ln"><span class="k">export function</span> paths(lines, file, root) {</span>
-<span class="ui-code__ln">  <span class="k">const</span> found = [];</span>
-<span class="ui-code__ln">  lines.forEach((text, index) =&gt; {</span>
-<span class="ui-code__ln">    <span class="k">for</span> (<span class="k">const</span> match <span class="k">of</span> text.matchAll(/`([^`]+)`/g)) {</span>
-<span class="ui-code__ln">      <span class="k">const</span> token = match[1];</span>
-<span class="ui-code__ln">      <span class="k">if</span> (/[*?\[\]:]/.test(token)) <span class="k">continue</span>;</span>
-<span class="ui-code__ln">      <span class="k">if</span> (!token.includes('/') &amp;&amp; !PATH_EXTENSIONS.test(token)) <span class="k">continue</span>;</span>
-<span class="ui-code__ln">      <span class="k">if</span> (existsSync(join(root, token))) <span class="k">continue</span>;</span>
-<span class="ui-code__ln">      found.push(find(file, index + 1, <span class="s">'missing-path'</span>, <span class="s">`path does not exist: ${token}`</span>));</span>
-<span class="ui-code__ln">    }</span>
-<span class="ui-code__ln">  });</span>
-<span class="ui-code__ln">  <span class="k">return</span> found;</span>
-<span class="ui-code__ln">}</span></code></pre>
-        </div>
-      </div>
-    </div></div>
-  </section>
-
-  <section class="section" id="projects" style="--h: 1" aria-labelledby="projects-h">
-    <div class="wrap"><div class="grid grid--top" data-reveal>
-      <div class="span-5 case-copy" data-reveal>
-        <h2 id="projects-h">Another app</h2>
-        <p class="t-lead">A corporate landing page built with Next.js and a validated contact form.</p>
-        <ul class="other-list" data-ly-steps="500" data-ly-hold="1000">
-          <li data-step><a class="link" href="https://github.com/edonado2/corporate-landing-page">Corporate landing page</a></li>
+        <p class="level-desc">An AQI of 120 means something different to an asthmatic than to a runner. Pick who is going out and get one sentence, not a chart.</p>
+        <ul class="stack mono">
+          <li>Python</li><li>Open-Meteo</li><li>Rules</li>
         </ul>
+        <div class="level-links">
+          <a class="txt-link mono" href="https://github.com/edonado2/aircheck" target="_blank" rel="noopener">Source ↗</a>
+          <a class="txt-link mono" href="https://edonado2.github.io/aircheck/" target="_blank" rel="noopener">Live demo ↗</a>
+        </div>
+        <div class="level-reward mono"><span class="rw-xp">+100 XP</span><span class="rw-badge">Air Oracle</span></div>
       </div>
-      <div class="span-6 start-7">
-        <div class="ui ui-panel ui-code case-code" data-reveal role="img" aria-label="TypeScript excerpt from the corporate landing page ContactForm.tsx" data-ly-steps="500" data-ly-hold="1000">
-          <div class="ui-code__tabs"><span class="ui-code__tab is-on"><i class="ui-code__lang">TS</i>ContactForm.tsx</span></div>
-          <pre class="ui-code__pre"><code><span class="ui-code__ln"><span class="k">const</span> contactSchema = z.<span class="f">object</span>({</span>
-<span class="ui-code__ln">  name: z.<span class="f">string</span>().<span class="f">min</span>(<span class="s">2</span>, <span class="s">'Name must be at least 2 characters'</span>),</span>
-<span class="ui-code__ln">  email: z.<span class="f">string</span>().<span class="f">email</span>(<span class="s">'Please enter a valid email address'</span>),</span>
-<span class="ui-code__ln">  company: z.<span class="f">string</span>().<span class="f">optional</span>(),</span>
-<span class="ui-code__ln">  phone: z.<span class="f">string</span>().<span class="f">optional</span>(),</span>
-<span class="ui-code__ln">  message: z.<span class="f">string</span>().<span class="f">min</span>(<span class="s">10</span>, <span class="s">'Message must be at least 10 characters'</span>),</span>
-<span class="ui-code__ln">});</span>
-<span class="ui-code__ln"><span class="k">type</span> ContactFormValues = z.<span class="f">infer</span>&lt;<span class="k">typeof</span> contactSchema&gt;;</span></code></pre>
+
+      <div class="cabinet" data-demo="aqi">
+        <div class="cab-head mono">
+          <span class="cab-status">AQI ORACLE</span>
+          <span class="cab-tag">EPA BANDS</span>
+        </div>
+        <div class="cab-body aqi-grid">
+          <div class="aqi-main">
+            <div class="aqi-read">
+              <b id="aqi-value">112</b>
+              <span class="mono">US AQI</span>
+              <em id="aqi-cat">Unhealthy for sensitive groups</em>
+            </div>
+            <div class="aqi-track" id="aqi-track" aria-hidden="true">
+              <span class="aqi-seg s1"></span><span class="aqi-seg s2"></span><span class="aqi-seg s3"></span><span class="aqi-seg s4"></span><span class="aqi-seg s5"></span>
+              <i class="aqi-needle" id="aqi-needle"></i>
+            </div>
+            <label class="range-label mono" for="aqi">Drag the air quality</label>
+            <input class="range" type="range" id="aqi" min="0" max="300" step="1" value="112" aria-describedby="aqi-hint">
+            <div class="aqi-scale mono" id="aqi-hint"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>300</span></div>
+            <div class="aqi-forecast" id="aqi-forecast" aria-hidden="true"></div>
+            <div class="aqi-fcap mono" aria-hidden="true"><span>now</span><span>+6 h</span><span>+12 h</span></div>
+          </div>
+          <div class="aqi-side">
+            <p class="field-label mono">Who is going outside</p>
+            <div class="seg" id="groups" role="radiogroup" aria-label="Who is going outside">
+              <button type="button" role="radio" aria-checked="true" class="on" data-group="general">General</button>
+              <button type="button" role="radio" aria-checked="false" data-group="asthma">Asthma</button>
+              <button type="button" role="radio" aria-checked="false" data-group="household">Child / elder</button>
+              <button type="button" role="radio" aria-checked="false" data-group="active">Exercise</button>
+            </div>
+            <p class="verdict" id="verdict">Limit time outside</p>
+            <ul class="advice" id="advice"></ul>
+          </div>
+        </div>
+        <div class="cab-foot mono">
+          <span data-hint>Change the profile or drag the slider</span>
         </div>
       </div>
-    </div></div>
+    </div>
+  </section>
+
+  <!-- ============ LEVEL 03 · MCP DRIFT GUARD ============ -->
+  <section class="level" id="l3" data-level="3" aria-labelledby="l3-title">
+    <div class="wrap level-grid">
+      <div class="level-meta">
+        <div class="level-head">
+          <h2 class="level-title" id="l3-title">MCP <span class="thin">Drift Guard</span></h2>
+          <span class="lvl-state mono" data-state>UNPLAYED</span>
+        </div>
+        <p class="level-desc">An MCP server adds a required field and every agent using it breaks silently. Snapshot the tool contract, diff it in CI, fail on breaking changes.</p>
+        <ul class="stack mono">
+          <li>Python</li><li>GitHub Actions</li><li>FastAPI</li>
+        </ul>
+        <div class="level-links">
+          <a class="txt-link mono" href="https://github.com/edonado2/mcp-drift-guard" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+        <div class="level-reward mono"><span class="rw-xp">+100 XP</span><span class="rw-badge">Contract Keeper</span></div>
+      </div>
+
+      <div class="cabinet" data-demo="drift">
+        <div class="cab-head mono">
+          <span class="cab-status">CONTRACT SCAN</span>
+          <span class="cab-tag">REAL DIFF</span>
+        </div>
+        <div class="cab-body drift-body">
+          <div class="drift-cols">
+            <div class="drift-col">
+              <p class="field-label mono">Baseline</p>
+              <pre class="code">echo <span class="c-dim">required</span> message
+search <span class="c-dim">required</span> query</pre>
+            </div>
+            <div class="drift-col">
+              <p class="field-label mono">Candidate</p>
+              <pre class="code">echo <span class="c-hot">required</span> message, query
+search <span class="c-dim">required</span> query
+read_file <span class="c-acid">new tool</span></pre>
+            </div>
+          </div>
+          <div class="drift-log" id="drift-log" aria-live="polite">
+            <p class="drift-idle mono">$ awaiting check …</p>
+          </div>
+          <button class="btn btn-primary btn-run" id="drift-run" type="button">
+            <span>Run check</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M8 5l10 7-10 7z" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <div class="cab-foot mono">
+          <span data-hint>Run the CI gate</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LEVEL 04 · AGENT DISPATCH ============ -->
+  <section class="level level--flip" id="l4" data-level="4" aria-labelledby="l4-title">
+    <div class="wrap level-grid">
+      <div class="level-meta">
+        <div class="level-head">
+          <h2 class="level-title" id="l4-title">Agent <span class="thin">Dispatch</span></h2>
+          <span class="lvl-state mono" data-state>UNPLAYED</span>
+        </div>
+        <p class="level-desc">Two workers, one SQLite file, no double claims. Idempotent job creation, token leases and exponential backoff that ends in a dead letter.</p>
+        <ul class="stack mono">
+          <li>FastAPI</li><li>SQLite</li><li>Docker</li>
+        </ul>
+        <div class="level-links">
+          <a class="txt-link mono" href="https://github.com/edonado2/agent-dispatch" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+        <div class="level-reward mono"><span class="rw-xp">+100 XP</span><span class="rw-badge">Queue Master</span></div>
+      </div>
+
+      <div class="cabinet" data-demo="queue">
+        <div class="cab-head mono">
+          <span class="cab-status">QUEUE SIM</span>
+          <span class="cab-tag">2 WORKERS</span>
+        </div>
+        <div class="cab-body queue-body">
+          <div class="q-stats mono" id="q-stats">
+            <span>created <b id="q-created">0</b></span>
+            <span>claimed <b id="q-claimed">0</b></span>
+            <span>retried <b id="q-retried">0</b></span>
+            <span>dead <b id="q-dead">0</b></span>
+          </div>
+          <div class="q-board">
+            <div class="q-lane" data-lane="queued">
+              <p class="q-lane-head mono">Queued <i id="q-queued-n">3</i></p>
+              <div class="q-stack" id="q-queued"></div>
+            </div>
+            <div class="q-lane" data-lane="running">
+              <p class="q-lane-head mono">Running <i id="q-running-n">0</i></p>
+              <div class="q-stack" id="q-running"></div>
+            </div>
+            <div class="q-lane" data-lane="done">
+              <p class="q-lane-head mono">Done / dead <i id="q-done-n">0</i></p>
+              <div class="q-stack" id="q-done"></div>
+            </div>
+          </div>
+          <div class="q-footer">
+            <button class="btn btn-primary btn-run" id="q-run" type="button">
+              <span>Start workers</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M8 5l10 7-10 7z" fill="currentColor"/></svg>
+            </button>
+            <p class="q-log mono" id="q-log" aria-live="polite">workers idle · db locked once per claim</p>
+          </div>
+        </div>
+        <div class="cab-foot mono">
+          <span data-hint>Start the workers</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LEVEL 05 · TOUCHYOS ============ -->
+  <section class="level" id="l5" data-level="5" aria-labelledby="l5-title">
+    <div class="wrap level-grid">
+      <div class="level-meta">
+        <div class="level-head">
+          <h2 class="level-title" id="l5-title">Touchy<span class="thin">OS</span></h2>
+          <span class="lvl-state mono" data-state>UNPLAYED</span>
+        </div>
+        <p class="level-desc">A native macOS menu-bar app for touchscreen MacBooks. Edge swipes snap windows, three fingers open Mission Control, and a virtual trackpad does the rest.</p>
+        <ul class="stack mono">
+          <li>Swift</li><li>AppKit</li><li>SwiftPM</li>
+        </ul>
+        <div class="level-links">
+          <a class="txt-link mono" href="https://github.com/edonado2/touchy-os" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+        <div class="level-reward mono"><span class="rw-xp">+100 XP</span><span class="rw-badge">Gesture Surgeon</span></div>
+      </div>
+
+      <div class="cabinet" data-demo="touch">
+        <div class="cab-head mono">
+          <span class="cab-status">GESTURE DESK</span>
+          <span class="cab-tag">DRAG IT</span>
+        </div>
+        <div class="cab-body">
+          <div class="desk" id="desk">
+            <div class="desk-bar mono">
+              <span class="desk-apple" aria-hidden="true">&#63743;</span>
+              <span class="desk-menu">Finder</span><span class="desk-menu">File</span><span class="desk-menu">Edit</span>
+              <span class="desk-right">TouchyOS <b>ON</b></span>
+            </div>
+            <div class="desk-icons" aria-hidden="true">
+              <span>▣</span><span>◈</span><span>⌘</span><span>◐</span>
+            </div>
+            <div class="win" id="win" tabindex="0" role="group" aria-label="Draggable Finder window. Drag it to an edge, or use arrow keys and Enter.">
+              <div class="win-bar">
+                <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="win-title mono">Projects</span>
+              </div>
+              <div class="win-body">
+                <div class="win-grid" aria-hidden="true">
+                  <span style="--d:0"></span><span style="--d:1"></span><span style="--d:2"></span>
+                  <span style="--d:3"></span><span style="--d:4"></span><span style="--d:5"></span>
+                </div>
+              </div>
+            </div>
+            <span class="snap-hint mono" id="snap-hint">snap left</span>
+            <div class="zone z-left" data-zone="left" aria-hidden="true"></div>
+            <div class="zone z-right" data-zone="right" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="cab-foot mono">
+          <span data-hint>Drag the window into an edge</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LEVEL 06 · TOOLBELT ============ -->
+  <section class="level level--flip" id="l6" data-level="6" aria-labelledby="l6-title">
+    <div class="wrap level-grid">
+      <div class="level-meta">
+        <div class="level-head">
+          <h2 class="level-title" id="l6-title">The <span class="thin">Toolbelt</span></h2>
+          <span class="lvl-state mono" data-state>UNPLAYED</span>
+        </div>
+        <p class="level-desc">Three CLIs with real exit codes: lint the agent instructions, gate the release, write the commit. Small, dependency-free, real exit codes.</p>
+        <ul class="stack mono">
+          <li>Node</li><li>Go</li><li>Python</li>
+        </ul>
+        <div class="level-links">
+          <a class="txt-link mono" href="https://github.com/edonado2/agent-lint" target="_blank" rel="noopener">agent-lint ↗</a>
+          <a class="txt-link mono" href="https://github.com/edonado2/release-gate" target="_blank" rel="noopener">release-gate ↗</a>
+          <a class="txt-link mono" href="https://github.com/edonado2/ai-dev-tools" target="_blank" rel="noopener">ai-dev-tools ↗</a>
+        </div>
+        <div class="level-reward mono"><span class="rw-xp">+100 XP</span><span class="rw-badge">Shipped It</span></div>
+      </div>
+
+      <div class="cabinet" data-demo="term">
+        <div class="cab-head mono">
+          <span class="cab-status">CI ARCADE</span>
+          <span class="cab-tag">RUN A TOOL</span>
+        </div>
+        <div class="cab-body term-body">
+          <div class="term-bar mono">
+            <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>ernesto@studio — zsh</span>
+          </div>
+          <div class="term-tabs" role="tablist" aria-label="Tools">
+            <button type="button" role="tab" aria-selected="true" class="on" data-tool="lint">agent-lint</button>
+            <button type="button" role="tab" aria-selected="false" data-tool="gate">release-gate</button>
+            <button type="button" role="tab" aria-selected="false" data-tool="commit">ai-dev-tools</button>
+          </div>
+          <div class="term-out mono" id="term-out" aria-live="polite" aria-atomic="false"></div>
+        </div>
+        <div class="cab-foot mono">
+          <span data-hint>Pick a tool to run it</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ LEVEL 07 · MCP-SMOKE ============ -->
+  <section class="level" id="l7" data-level="7" aria-labelledby="l7-title">
+    <div class="wrap level-grid">
+      <div class="level-meta">
+        <div class="level-head">
+          <h2 class="level-title" id="l7-title">mcp<span class="thin">-smoke</span></h2>
+          <span class="lvl-state mono" data-state>UNPLAYED</span>
+        </div>
+        <p class="level-desc">An MCP server can advertise tools an agent cannot actually call. This CLI starts the server, prices every schema in context tokens and calls the safe ones with arguments built from their own schema.</p>
+        <ul class="stack mono">
+          <li>Python</li><li>JSON-RPC</li><li>GitHub Actions</li>
+        </ul>
+        <div class="level-links">
+          <a class="txt-link mono" href="https://github.com/edonado2/mcp-smoke" target="_blank" rel="noopener">Source ↗</a>
+          <a class="txt-link mono" href="https://github.com/edonado2/mcp-smoke/releases/tag/v0.1.0" target="_blank" rel="noopener">Release ↗</a>
+          <a class="txt-link mono" href="https://github.com/edonado2/mcp-smoke/blob/main/docs/case-study.md" target="_blank" rel="noopener">Case study ↗</a>
+        </div>
+        <div class="level-reward mono"><span class="rw-xp">+100 XP</span><span class="rw-badge">Smoke Tester</span></div>
+      </div>
+
+      <div class="cabinet" data-demo="probe">
+        <div class="cab-head mono">
+          <span class="cab-status">TOOL CONTRACT SCAN</span>
+          <span class="cab-tag">MCP-SMOKE</span>
+        </div>
+        <div class="cab-body probe-body">
+          <div class="probe-top">
+            <div class="probe-meta">
+              <span class="field-label mono">Server</span>
+              <b class="mono">demo-mcp</b>
+              <span class="probe-sub mono">legacy · 2025-06-18</span>
+            </div>
+            <div class="probe-meta probe-cost">
+              <span class="field-label mono">Context cost</span>
+              <b id="probe-tokens">0</b>
+              <span class="probe-sub mono">tokens per request</span>
+            </div>
+          </div>
+          <div class="probe-list" id="probe-list" aria-live="polite"></div>
+          <div class="probe-foot">
+            <button class="btn btn-primary btn-run" id="probe-run" type="button">
+              <span>Run probe</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M8 5l10 7-10 7z" fill="currentColor"/></svg>
+            </button>
+            <p class="probe-note mono" id="probe-note">read-only tools only · nothing runs until you ask</p>
+          </div>
+        </div>
+        <div class="cab-foot mono">
+          <span data-hint>Run the probe</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL · PLAYER CARD ============ -->
+  <section class="final" id="final" aria-labelledby="final-title">
+    <div class="wrap final-in">
+      <div class="final-head">
+        <h2 class="final-title" id="final-title">Next level:<br><em>your team.</em></h2>
+        <p class="final-lead">Seven projects, seven mechanisms that work. If you are hiring for full-stack or backend, the source is open and the demos run.</p>
+      </div>
+
+      <article class="card" id="player-card">
+        <div class="card-top">
+          <div class="card-id">
+            <img class="card-avatar" src="assets/img/avatar.jpg" width="72" height="72" alt="Portrait of Ernesto Donado">
+            <div>
+              <h3>Ernesto Donado</h3>
+              <p class="mono">Full-stack developer · Venezuela</p>
+            </div>
+          </div>
+          <span class="card-rank mono" id="card-rank">ROOKIE</span>
+        </div>
+
+        <div class="card-stats">
+          <div><b id="card-cleared">0<span>/7</span></b><span class="mono">levels cleared</span></div>
+          <div><b id="card-xp">0<span>/700</span></b><span class="mono">xp earned</span></div>
+          <div><b>19</b><span class="mono">public repos</span></div>
+          <div><b>05</b><span class="mono">languages</span></div>
+        </div>
+
+        <div class="card-bars" id="card-bars" aria-label="Level completion"></div>
+
+        <div class="card-badges">
+          <p class="field-label mono">Achievements</p>
+          <ul class="badges" id="badges">
+            <li data-badge="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 4v2M20 12h-2" stroke="currentColor" stroke-width="1.4"/></svg><span class="mono">Allergen Hunter</span></li>
+            <li data-badge="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15c2-6 4-9 8-9s6 3 8 9" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 15h8M12 9v12" stroke="currentColor" stroke-width="1.4"/></svg><span class="mono">Air Oracle</span></li>
+            <li data-badge="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 5-4 7-7 9-3-2-7-4-7-9V6z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="mono">Contract Keeper</span></li>
+            <li data-badge="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.4"/><circle cx="18" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="mono">Queue Master</span></li>
+            <li data-badge="5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12V6a2 2 0 014 0v5M12 11V4a2 2 0 014 0v7M16 11V7a2 2 0 014 0v8a6 6 0 01-6 6h-2a6 6 0 01-6-6v-2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="mono">Gesture Surgeon</span></li>
+            <li data-badge="6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15l-4 6 1.5-6.5L4 12l5.5-1L12 5l2.5 6L20 12l-5.5 2.5L16 21z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg><span class="mono">Shipped It</span></li>
+            <li data-badge="7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v5l-4.5 8.5A2 2 0 007.3 20h9.4a2 2 0 001.8-3.5L14 8V3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="1.4"/></svg><span class="mono">Smoke Tester</span></li>
+          </ul>
+        </div>
+
+        <div class="card-contact">
+          <a class="btn btn-primary" href="mailto:ernestodonado18@gmail.com">
+            <span>Hire me</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/eddonado/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/edonado2" target="_blank" rel="noopener">GitHub ↗</a>
+          <button class="reset mono" id="reset" type="button">reset run</button>
+        </div>
+        <p class="card-ask">Hiring for full-stack or backend? <a href="mailto:ernestodonado18@gmail.com">ernestodonado18@gmail.com</a></p>
+        <p class="card-note mono">Progress saved in your browser · every claim links to source</p>
+      </article>
+
+      <p class="final-foot mono">HTML, CSS and vanilla JS · no build step</p>
+    </div>
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head" data-reveal>
-        <h2 id="close-h">Work together</h2>
-        <p>I live in Venezuela and I am looking for remote work. Send me a note about the role.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" data-reveal href="mailto:ernestodonado18@gmail.com">Email me<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Ernesto Donado</a>
-          <p class="footer__lede">React, Node.js and Swift. Venezuela, open to remote.</p>
-        </div>
-        <div class="span-2 footer__col"><h3>Pages</h3><ul><li><a href="#work">Work</a></li><li><a href="#approach">Approach</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Projects</h3><ul><li><a href="#work">Featured</a></li><li><a href="#projects">Another app</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:ernestodonado18@gmail.com">Email me</a></li><li><a href="https://github.com/edonado2">See GitHub</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Source</h3><ul><li><a href="https://github.com/edonado2/touchy-os">TouchyOS</a></li><li><a href="https://github.com/edonado2/ai-document-sumarizer">Summarizer</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Ernesto Donado · Venezuela · Open to remote</span>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
-<script type="module" src="src/story.js"></script>
-<script type="module" src="src/main.js"></script>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/levels.js"></script>
 </body>
 </html>
